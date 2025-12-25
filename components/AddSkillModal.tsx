@@ -43,11 +43,11 @@ export const AddSkillModal: React.FC<Props> = ({ onClose, onAdd, initialSkill })
         {/* Header */}
         <div className="px-6 py-5 border-b border-brand-forest/20 flex justify-between items-center bg-brand-black/50 backdrop-blur-md sticky top-0 z-10 gap-3">
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 ${isEditing ? 'bg-brand-aqua' : 'bg-brand-blue'} text-brand-black rounded-lg flex items-center justify-center shadow shadow-brand-blue/5`}>
-              {isEditing ? <Edit3 size={24} strokeWidth={3} /> : <Plus size={24} strokeWidth={3} />}
+            <div className={`w-8 h-8 ${isEditing ? 'bg-brand-aqua' : 'bg-brand-blue'} text-brand-black rounded-md flex items-center justify-center shadow shadow-brand-blue/5`}>
+              {isEditing ? <Edit3 size={20} strokeWidth={3} /> : <Plus size={20} strokeWidth={3} />}
             </div>
             <div>
-              <h2 className="font-bold text-white tracking-tight text-xl">
+              <h2 className="font-bold text-white tracking-tight text-l">
                 {isEditing ? 'Update Competency' : 'Define Competency'}
               </h2>
               <p className="text-[10px] text-brand-turquoise font-semibold uppercase tracking-wide">
@@ -59,7 +59,7 @@ export const AddSkillModal: React.FC<Props> = ({ onClose, onAdd, initialSkill })
             onClick={onClose}
             className="p-2 text-slate-500 hover:text-white hover:bg-brand-forest/20 rounded-lg transition-all"
           >
-            <X size={24} />
+            <X size={20} />
           </button>
         </div>
 

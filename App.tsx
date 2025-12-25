@@ -1,33 +1,27 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Users,
-  Target,
-  Settings,
-  Sparkles,
   BookOpen,
-  History as HistoryIcon,
   Trash2,
   Calendar,
   ChevronRight,
   Plus,
-  Edit2,
-  ChevronDown,
-  ChevronUp,
   PanelLeftClose,
   PanelLeftOpen
 } from 'lucide-react';
+import { MatrixCard } from './components/MatrixCard';
 import { CompetencyRadar } from './components/CompetencyRadar';
 import { SkillCard } from './components/SkillCard';
 import { InterviewSimulator } from './components/InterviewSimulator';
 import { AddSkillModal } from './components/AddSkillModal';
-import { EditMatrixModal } from './components/EditMatrixModal';
+import { Modal } from './components/Modal';
+
+import { Sidebar } from './components/Sidebar';
 import { DEFAULT_SKILLS } from './constants';
 import { Skill, Category, InterviewSession, EvaluationFeedback, ViewState } from './types';
 import { generateInterviewGuide } from './services/geminiService';
 
 const STORAGE_KEY = 'techlead_scout_history';
 const SKILLS_STORAGE_KEY = 'techlead_scout_skills';
-const MATRIX_CONFIG_KEY = 'techlead_scout_matrix_config';
 
 const App: React.FC = () => {
   const [view, setView] = useState<ViewState>('DASHBOARD');
@@ -37,12 +31,9 @@ const App: React.FC = () => {
   const [history, setHistory] = useState<InterviewSession[]>([]);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editingSkill, setEditingSkill] = useState<Skill | undefined>(undefined);
-  const [isEditMatrixModalOpen, setIsEditMatrixModalOpen] = useState(false);
+  const [isRadarModalOpen, setIsRadarModalOpen] = useState(false);
+  const [isMatrixModalOpen, setIsMatrixModalOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-
-  const [matrixTitle, setMatrixTitle] = useState('Requirement Matrix');
-  const [matrixDescription, setMatrixDescription] = useState('Define your organizational benchmarks. Adjust importance levels and initiate analysis simulations to identify skill gaps. Define your organizational benchmarks. Adjust importance levels and initiate analysis simulations to identify skill gaps.');
-  const [isDescExpanded, setIsDescExpanded] = useState(false);
 
   const [generatingId, setGeneratingId] = useState<string | null>(null);
   const [interviewSession, setInterviewSession] = useState<InterviewSession | null>(null);
@@ -66,16 +57,6 @@ const App: React.FC = () => {
       }
     }
 
-    const savedMatrixConfig = localStorage.getItem(MATRIX_CONFIG_KEY);
-    if (savedMatrixConfig) {
-      try {
-        const config = JSON.parse(savedMatrixConfig);
-        setMatrixTitle(config.title);
-        setMatrixDescription(config.description);
-      } catch (e) {
-        console.error("Failed to parse matrix config", e);
-      }
-    }
   }, []);
 
   useEffect(() => {
@@ -156,106 +137,28 @@ const App: React.FC = () => {
     setIsAddModalOpen(true);
   };
 
-  const handleSaveMatrixConfig = (title: string, description: string) => {
-    setMatrixTitle(title);
-    setMatrixDescription(description);
-    localStorage.setItem(MATRIX_CONFIG_KEY, JSON.stringify({ title, description }));
-    setIsEditMatrixModalOpen(false);
-  };
-
   const openHistoryItem = (session: InterviewSession) => {
     setInterviewSession(session);
   };
 
-  const truncatedDescription = matrixDescription.length > 160 && !isDescExpanded
-    ? matrixDescription.slice(0, 160) + '...'
-    : matrixDescription;
+
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-brand-black text-slate-100 antialiased overflow-hidden">
 
       {/* Sidebar */}
-      <aside className={`relative flex flex-col bg-brand-black border-r border-brand-forest/20 flex-shrink-0 z-30 shadow-lg transition-all duration-300 ease-in-out ${isSidebarCollapsed ? 'w-20' : 'w-full md:w-72'}`}>
-
-        <div className={`p-6 border-b border-brand-forest/20 flex flex-col transition-all duration-300 ${isSidebarCollapsed ? 'items-center px-0' : 'items-start'}`}>
-          <div className={`flex items-center justify-between w-full ${isSidebarCollapsed ? 'flex-col gap-4' : ''}`}>
-            <div className={`flex items-center gap-3 text-brand-aqua group cursor-default ${isSidebarCollapsed ? 'justify-center' : ''}`}>
-              <div className={`bg-brand-forest/40 p-2 rounded-lg border border-brand-aqua/20 group-hover:border-brand-aqua/50 transition-colors shrink-0`}>
-                <Target size={26} />
-              </div>
-              {!isSidebarCollapsed && (
-                <span className="font-bold text-xl tracking-tight group-hover:text-white transition-colors">DevNorth</span>
-              )}
-            </div>
-          </div>
-          {!isSidebarCollapsed && (
-            <p className="text-[10px] text-brand-turquoise font-extrabold uppercase tracking-wider mt-3 opacity-80">Engineering Competency Assessment Tool</p>
-          )}
-        </div>
-
-        <nav className={`p-4 space-y-2 flex-1 ${isSidebarCollapsed ? 'px-3' : ''}`}>
-          <button
-            onClick={() => setView('DASHBOARD')}
-            className={`flex items-center w-full rounded-lg transition-all duration-300 ${isSidebarCollapsed ? 'justify-center p-4' : 'gap-4 px-5 py-4 text-sm font-semibold'} ${view === 'DASHBOARD' ? 'bg-brand-aqua text-brand-black shadow-glow-aqua' : 'text-slate-400 hover:bg-brand-forest/30 hover:text-brand-aqua'
-              }`}
-            title={isSidebarCollapsed ? "Competency Map" : ""}
-          >
-            <Users size={20} className="shrink-0" />
-            {!isSidebarCollapsed && <span>Competency Map</span>}
-          </button>
-          <button
-            onClick={() => setView('HISTORY')}
-            className={`flex items-center w-full rounded-lg transition-all duration-300 relative ${isSidebarCollapsed ? 'justify-center p-4' : 'gap-4 px-5 py-4 text-sm font-semibold'} ${view === 'HISTORY' ? 'bg-brand-aqua text-brand-black shadow-glow-aqua' : 'text-slate-400 hover:bg-brand-forest/30 hover:text-brand-aqua'
-              }`}
-            title={isSidebarCollapsed ? "Practice Logs" : ""}
-          >
-            <HistoryIcon size={20} className="shrink-0" />
-            {!isSidebarCollapsed && (
-              <>
-                <span>Practice Logs</span>
-                {history.length > 0 && (
-                  <span className={`ml-auto px-2 py-0.5 text-[10px] rounded-md font-bold ${view === 'HISTORY' ? 'bg-brand-black text-brand-aqua' : 'bg-brand-forest text-brand-aqua'}`}>
-                    {history.length}
-                  </span>
-                )}
-              </>
-            )}
-            {isSidebarCollapsed && history.length > 0 && (
-              <span className="absolute top-2 right-2 w-2 h-2 bg-brand-aqua rounded-full shadow-glow-aqua" />
-            )}
-          </button>
-          <button
-            className={`flex items-center w-full rounded-lg transition-all duration-300 opacity-40 cursor-not-allowed ${isSidebarCollapsed ? 'justify-center p-4' : 'gap-4 px-5 py-4 text-sm font-semibold'} text-slate-600`}
-            title={isSidebarCollapsed ? "Configuration" : ""}
-          >
-            <Settings size={20} className="shrink-0" />
-            {!isSidebarCollapsed && <span>Configuration</span>}
-          </button>
-        </nav>
-
-        <div className={`p-5 transition-all duration-300 ${isSidebarCollapsed ? 'p-2' : ''}`}>
-          <div className={`bg-brand-forest/20 rounded-lg border border-brand-turquoise/20 shadow-md overflow-hidden relative group transition-all duration-300 ${isSidebarCollapsed ? 'p-3 flex justify-center' : 'p-5'}`}>
-            <div className="absolute -top-10 -right-10 w-24 h-24 bg-brand-aqua/5 blur-3xl group-hover:bg-brand-aqua/10 transition-colors" />
-            <div className={`flex items-center ${isSidebarCollapsed ? 'justify-center' : 'gap-2 mb-3'}`}>
-              <Sparkles size={16} className="text-brand-aqua animate-pulse shrink-0" />
-              {!isSidebarCollapsed && (
-                <span className="font-extrabold text-[10px] uppercase tracking-wide text-brand-turquoise">AI Intelligence</span>
-              )}
-            </div>
-            {!isSidebarCollapsed && (
-              <p className="text-[11px] text-slate-400 leading-relaxed font-medium">
-                Evaluations calibrated against <span className="text-brand-aqua">Staff+ standards</span>. Data persists locally.
-              </p>
-            )}
-          </div>
-        </div>
-      </aside>
+      <Sidebar
+        view={view}
+        setView={setView}
+        history={history}
+        isSidebarCollapsed={isSidebarCollapsed}
+      />
 
       {/* Main Content */}
       <main className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-brand-forest/10 via-brand-black to-brand-black">
         {view === 'DASHBOARD' ? (
           <>
-            <header className="sticky top-0 z-20 bg-brand-black/90 backdrop-blur-xl border-b border-brand-forest/20 px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <header className="sticky top-0 z-20 bg-brand-black/90 backdrop-blur-xl border-b border-brand-forest/20 px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 h-[88px]">
               <div className="flex items-center gap-4">
                 {/* Sidebar Toggle - Moved to Upper Left of Main Panel (next to Strategic Objective) */}
                 <button
@@ -292,58 +195,23 @@ const App: React.FC = () => {
             </header>
 
             <div className="p-8 max-w-7xl mx-auto space-y-10">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-                <div className="lg:col-span-2 bg-brand-black/60 rounded-lg shadow-lg border border-brand-forest/30 p-8 flex flex-col relative group overflow-hidden">
-                  <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-aqua/50 via-brand-forest/50 to-transparent" />
+              {/* Matrix Card */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+                <MatrixCard
+                  categories={categories}
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={setSelectedCategory}
+                  onExpand={() => setIsMatrixModalOpen(true)}
+                  roleTitle={roleTitle}
+                />
 
-                  <button
-                    onClick={() => setIsEditMatrixModalOpen(true)}
-                    className="absolute top-6 right-6 p-3 bg-brand-forest/20 text-brand-turquoise hover:text-brand-aqua hover:bg-brand-forest/40 rounded-lg transition-all shadow-md border border-brand-forest/30 z-10"
-                  >
-                    <Edit2 size={18} />
-                  </button>
-
-                  <div className="space-y-4 mb-8">
-                    <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-3">
-                      {matrixTitle}
-                    </h2>
-                    <div className="relative">
-                      <p className="text-slate-300 font-medium leading-relaxed text-lg max-w-2xl transition-all duration-300">
-                        {truncatedDescription}
-                        {matrixDescription.length > 160 && (
-                          <button
-                            onClick={() => setIsDescExpanded(!isDescExpanded)}
-                            className="ml-2 text-brand-aqua hover:text-white text-sm font-bold uppercase tracking-wide inline-flex items-center gap-1 group/more"
-                          >
-                            {isDescExpanded ? 'See less' : 'See more'}
-                            {isDescExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} className="group-hover/more:translate-y-0.5 transition-transform" />}
-                          </button>
-                        )}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-3 mt-auto">
-                    {categories.map(cat => (
-                      <button
-                        key={cat}
-                        onClick={() => setSelectedCategory(cat)}
-                        className={`px-6 py-3 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all duration-300 border ${selectedCategory === cat
-                          ? 'bg-brand-turquoise text-white shadow-glow-teal border-brand-aqua/30'
-                          : 'bg-brand-forest/20 text-brand-turquoise border-brand-forest/40 hover:bg-brand-forest/40 hover:text-brand-aqua'
-                          }`}
-                      >
-                        {cat}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
+                {/* Radar Chart */}
                 <div className="lg:col-span-1">
-                  <CompetencyRadar skills={skills} />
+                  <CompetencyRadar skills={skills} onClick={() => setIsRadarModalOpen(true)} />
                 </div>
               </div>
 
+              {/* Skills Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pb-32">
                 {filteredSkills.map(skill => (
                   <div key={skill.id} className="relative group/card h-full">
@@ -454,14 +322,29 @@ const App: React.FC = () => {
         />
       )}
 
-      {isEditMatrixModalOpen && (
-        <EditMatrixModal
-          title={matrixTitle}
-          description={matrixDescription}
-          onClose={() => setIsEditMatrixModalOpen(false)}
-          onSave={handleSaveMatrixConfig}
+      <Modal
+        isOpen={isRadarModalOpen}
+        onClose={() => setIsRadarModalOpen(false)}
+        className="w-full max-w-5xl aspect-square md:aspect-video"
+      >
+        <div className="w-full h-full">
+          <CompetencyRadar skills={skills} />
+        </div>
+      </Modal>
+
+      <Modal
+        isOpen={isMatrixModalOpen}
+        onClose={() => setIsMatrixModalOpen(false)}
+        className="w-full max-w-3xl"
+      >
+        <MatrixCard
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+          isExpanded={true}
+          roleTitle={roleTitle}
         />
-      )}
+      </Modal>
     </div>
   );
 };
