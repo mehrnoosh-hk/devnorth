@@ -31,24 +31,24 @@ export const CompetencyRadar: React.FC<Props> = ({ skills }) => {
   });
 
   return (
-    <div className="h-full w-full bg-brand-black/60 rounded-2xl shadow-2xl border border-brand-forest/30 p-10 flex flex-col relative overflow-hidden group">
+    <div className="h-full w-full bg-brand-black/60 rounded-lg shadow-lg border border-brand-forest/30 p-8 flex flex-col relative overflow-hidden group">
       <div className="absolute top-0 right-0 p-3 opacity-50">
         <div className="w-12 h-12 bg-brand-aqua/5 blur-xl rounded-full" />
       </div>
-      <h3 className="text-[10px] font-black text-brand-turquoise mb-6 uppercase tracking-[0.4em] opacity-60 group-hover:opacity-100 transition-opacity">Distribution Metrics</h3>
+      <h3 className="text-[10px] font-bold text-brand-turquoise mb-5 uppercase tracking-wider opacity-60 group-hover:opacity-100 transition-opacity">Distribution Metrics</h3>
       <div className="flex-1 min-h-[250px]">
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart cx="50%" cy="50%" outerRadius="80%" data={data}>
             <PolarGrid stroke="#4C6085" strokeWidth={1} />
-            <PolarAngleAxis 
-              dataKey="subject" 
-              tick={{ fill: '#36F1CD', fontSize: 10, fontWeight: 900, letterSpacing: '0.1em' }} 
+            <PolarAngleAxis
+              dataKey="subject"
+              tick={{ fill: '#36F1CD', fontSize: 10, fontWeight: 700, letterSpacing: '0.05em' }}
             />
-            <PolarRadiusAxis 
-              angle={30} 
-              domain={[0, 100]} 
-              tick={false} 
-              axisLine={false} 
+            <PolarRadiusAxis
+              angle={30}
+              domain={[0, 100]}
+              tick={false}
+              axisLine={false}
             />
             <Radar
               name="Benchmark"
@@ -58,15 +58,15 @@ export const CompetencyRadar: React.FC<Props> = ({ skills }) => {
               fill="#36F1CD"
               fillOpacity={0.3}
             />
-            <Tooltip 
-              contentStyle={{ 
-                  backgroundColor: 'rgba(50, 50, 44, 0.95)', 
-                  borderRadius: '12px', 
-                  border: '1px solid rgba(54, 241, 205, 0.2)', 
+            <Tooltip
+              contentStyle={{
+                  backgroundColor: 'rgba(50, 50, 44, 0.95)',
+                  borderRadius: '8px',
+                  border: '1px solid rgba(54, 241, 205, 0.2)',
                   color: '#fff',
                   fontSize: '12px',
-                  fontWeight: '800',
-                  boxShadow: '0 10px 30px -5px rgba(0,0,0,0.5)',
+                  fontWeight: '700',
+                  boxShadow: '0 5px 20px -5px rgba(0,0,0,0.4)',
                   backdropFilter: 'blur(8px)'
               }}
               itemStyle={{ color: '#36F1CD' }}
