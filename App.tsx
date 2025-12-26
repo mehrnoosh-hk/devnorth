@@ -19,6 +19,7 @@ import { Sidebar } from './components/Sidebar';
 import { DEFAULT_SKILLS } from './constants';
 import { Skill, Category, InterviewSession, EvaluationFeedback, ViewState } from './types';
 import { generateInterviewGuide } from './services/geminiService';
+import { dbService } from './services/databaseService';
 
 const STORAGE_KEY = 'techlead_scout_history';
 const SKILLS_STORAGE_KEY = 'techlead_scout_skills';
@@ -56,7 +57,17 @@ const App: React.FC = () => {
         console.error("Failed to parse skills", e);
       }
     }
+  }, []);
 
+  useEffect(() => {
+    const verifyDatabase = async () => {
+      try {
+        await dbService.connect();
+      } catch (error) {
+        console.error("Database connection failed:", error);
+      }
+    };
+    verifyDatabase();
   }, []);
 
   useEffect(() => {
