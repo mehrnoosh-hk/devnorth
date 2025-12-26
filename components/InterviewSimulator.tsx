@@ -126,38 +126,38 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
 
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-black/98 backdrop-blur-3xl animate-in fade-in duration-500">
-        <div className="bg-brand-black rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col border border-brand-forest/40">
-          <div className="p-8 bg-gradient-to-br from-brand-forest to-brand-black text-white text-center space-y-6 relative overflow-hidden">
+        <div className="bg-brand-black rounded-md shadow-lg w-full max-w-2xl overflow-hidden flex flex-col border border-brand-forest/40">
+          <div className="p-8 bg-gradient-to-br from-brand-forest to-brand-black text-white text-center space-y-5 relative overflow-hidden">
              <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-aqua/5 via-transparent to-transparent" />
-             <div className="mx-auto w-16 h-16 bg-brand-aqua text-brand-black rounded-lg flex items-center justify-center shadow-glow-aqua relative z-10">
+             <div className="mx-auto w-16 h-16 bg-brand-aqua text-brand-black rounded-md flex items-center justify-center shadow-glow-aqua relative z-10">
                 <FileText size={32} strokeWidth={2.5} />
              </div>
              <div className="relative z-10">
-                <h2 className="text-2xl font-black tracking-tight mb-1">Readiness Dossier</h2>
-                <p className="text-brand-aqua font-black uppercase tracking-[0.3em] text-[8px] opacity-80">{session.skill.name}</p>
+                <h2 className="text-2xl font-bold tracking-tight mb-1">Readiness Dossier</h2>
+                <p className="text-brand-aqua font-bold uppercase tracking-wider text-[8px] opacity-80">{session.skill.name}</p>
              </div>
           </div>
 
-          <div className="p-8 space-y-8 flex-1 overflow-y-auto">
+          <div className="p-8 space-y-5 flex-1 overflow-y-auto">
             <div className="grid grid-cols-2 gap-4">
-               <div className="bg-brand-forest/10 p-6 rounded-xl border border-brand-forest/40 flex flex-col items-center justify-center space-y-2">
+               <div className="bg-brand-forest/10 p-5 rounded-md border border-brand-forest/40 flex flex-col items-center justify-center space-y-2">
                   <div className="flex items-center gap-2 text-brand-turquoise">
                     <TrendingUp size={12} />
-                    <span className="text-[8px] font-black uppercase tracking-widest">Composite Score</span>
+                    <span className="text-[8px] font-bold uppercase tracking-widest">Composite Score</span>
                   </div>
-                  <div className="text-3xl font-black text-white">{averageScore.toFixed(1)} <span className="text-sm text-slate-500">/ 5.0</span></div>
+                  <div className="text-3xl font-bold text-white">{averageScore.toFixed(1)} <span className="text-sm text-slate-500">/ 5.0</span></div>
                </div>
-               <div className="bg-brand-forest/10 p-6 rounded-xl border border-brand-forest/40 flex flex-col items-center justify-center space-y-2">
+               <div className="bg-brand-forest/10 p-5 rounded-md border border-brand-forest/40 flex flex-col items-center justify-center space-y-2">
                   <div className="flex items-center gap-2 text-brand-turquoise">
                     <Target size={12} />
-                    <span className="text-[8px] font-black uppercase tracking-widest">Benchmarked Role</span>
+                    <span className="text-[8px] font-bold uppercase tracking-widest">Benchmarked Role</span>
                   </div>
-                  <div className="text-sm font-black text-white truncate text-center max-w-full">{session.roleTitle}</div>
+                  <div className="text-sm font-bold text-white truncate text-center max-w-full">{session.roleTitle}</div>
                </div>
             </div>
 
             <div className="space-y-3">
-               <h3 className="text-[8px] font-black text-brand-turquoise uppercase tracking-[0.3em] opacity-60">Strategic Assessment</h3>
+               <h3 className="text-[8px] font-bold text-brand-turquoise uppercase tracking-wider opacity-60">Strategic Assessment</h3>
                <div className="text-slate-300 leading-relaxed text-base prose prose-invert font-medium italic">
                  {summaryText.split('\n').map((para, i) => (
                     <p key={i} className="mb-4 last:mb-0 border-l-2 border-brand-aqua/20 pl-4 py-0.5">{para}</p>
@@ -169,7 +169,7 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
           <div className="p-8 border-t border-brand-forest/20 text-center bg-brand-black">
             <button 
               onClick={onClose}
-              className="w-full py-4 bg-brand-aqua text-brand-black font-black uppercase tracking-[0.3em] text-[10px] rounded-lg hover:bg-white hover:shadow-glow-aqua transition-all duration-300"
+              className="w-full py-4 bg-brand-aqua text-brand-black font-bold uppercase tracking-wider text-[10px] rounded-md hover:bg-white hover:shadow-glow-aqua transition-all duration-300"
             >
               Return to Analysis Hub
             </button>
@@ -185,28 +185,28 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
     
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-black/98 backdrop-blur-3xl overflow-y-auto animate-in fade-in duration-500">
-        <div className="bg-brand-black rounded-2xl shadow-2xl w-full max-w-4xl my-6 flex flex-col overflow-hidden border border-brand-forest/40">
+        <div className="bg-brand-black rounded-md shadow-lg w-full max-w-4xl my-6 flex flex-col overflow-hidden border border-brand-forest/40">
           <div className="p-8 border-b border-brand-forest/20 flex justify-between items-center bg-brand-black sticky top-0 z-10 backdrop-blur-md bg-brand-black/90">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-brand-forest/30 text-brand-aqua rounded-lg flex items-center justify-center border border-brand-aqua/20 shadow-glow-aqua">
+              <div className="w-12 h-12 bg-brand-forest/30 text-brand-aqua rounded-md flex items-center justify-center border border-brand-aqua/20 shadow-glow-aqua">
                 <Award size={24} strokeWidth={2.5} />
               </div>
               <div>
-                <h2 className="text-xl font-black text-white tracking-tight">Evaluation Terminal</h2>
-                <p className="text-brand-turquoise text-[8px] font-black uppercase tracking-[0.2em] mt-0.5 opacity-70">{session.skill.name} Assessment</p>
+                <h2 className="text-xl font-bold text-white tracking-tight">Evaluation Terminal</h2>
+                <p className="text-brand-turquoise text-[8px] font-bold uppercase tracking-wide mt-0.5 opacity-70">{session.skill.name} Assessment</p>
               </div>
             </div>
             <div className="text-right">
-              <div className="text-4xl font-black text-brand-aqua leading-none flex items-baseline gap-2">
+              <div className="text-4xl font-bold text-brand-aqua leading-none flex items-baseline gap-2">
                 {averageScore.toFixed(1)} <span className="text-sm font-bold text-slate-500">/ 5.0</span>
               </div>
-              <p className="text-[8px] uppercase font-black text-brand-turquoise tracking-[0.2em] mt-1.5">Readiness Calibration</p>
+              <p className="text-[8px] uppercase font-bold text-brand-turquoise tracking-wide mt-1.5">Readiness Calibration</p>
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-8 space-y-8 bg-brand-black/20">
-            <div className="bg-brand-forest/10 rounded-xl p-6 text-white flex items-start gap-6 border border-brand-turquoise/20 relative group">
-                <div className="bg-brand-aqua/20 p-2.5 rounded-lg border border-brand-aqua/20 shadow-glow-aqua">
+          <div className="flex-1 overflow-y-auto p-5 space-y-5 bg-brand-black/20">
+            <div className="bg-brand-forest/10 rounded-md p-5 text-white flex items-start gap-4 border border-brand-turquoise/20 relative group">
+                <div className="bg-brand-aqua/20 p-2.5 rounded-md border border-brand-aqua/20 shadow-glow-aqua">
                     <Info size={20} className="text-brand-aqua" />
                 </div>
                 <div className="relative z-10">
@@ -224,26 +224,26 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
               const aiScore = feedback?.aiOriginScore || 0;
               
               return (
-                <div key={idx} className="bg-brand-black/40 rounded-xl border border-brand-forest/30 shadow-xl overflow-hidden transition-all duration-500 hover:border-brand-aqua/30">
+                <div key={idx} className="bg-brand-black/40 rounded-md border border-brand-forest/30 shadow-md overflow-hidden transition-all duration-500 hover:border-brand-aqua/30">
                   <div className="p-8 space-y-8">
                     <div className="flex justify-between items-start gap-8">
                       <div className="flex gap-4">
-                        <div className="w-10 h-10 rounded-md bg-brand-black border border-brand-forest/50 flex items-center justify-center text-sm font-black text-brand-aqua shrink-0 shadow-glow-aqua/10">
+                        <div className="w-10 h-10 rounded-md bg-brand-black border border-brand-forest/50 flex items-center justify-center text-sm font-bold text-brand-aqua shrink-0 shadow-glow-aqua/10">
                           {idx + 1}
                         </div>
-                        <h3 className="text-xl font-black text-white leading-tight tracking-tight">{q}</h3>
+                        <h3 className="text-xl font-bold text-white leading-tight tracking-tight">{q}</h3>
                       </div>
                       <div className="flex flex-col gap-3 shrink-0">
                         {feedback && (
-                          <div className={`flex items-center gap-3 border px-4 py-2 rounded-lg shadow-lg ${getScoreColor(score)}`}>
+                          <div className={`flex items-center gap-3 border px-4 py-2 rounded-md shadow-lg ${getScoreColor(score)}`}>
                             <Star size={16} className="fill-current" />
                             <span className="text-xl font-black">{score}.0</span>
                           </div>
                         )}
                         {feedback && (
                           <div className="relative group/origin">
-                            <div className="bg-brand-black/60 rounded-lg border border-brand-forest/40 p-2.5 px-3 flex flex-col gap-1.5 cursor-help transition-all hover:bg-brand-black/80 hover:border-brand-aqua/30">
-                               <div className="flex items-center justify-between text-[7px] font-black uppercase tracking-widest">
+                            <div className="bg-brand-black/60 rounded-md border border-brand-forest/40 p-2.5 px-3 flex flex-col gap-1.5 cursor-help transition-all hover:bg-brand-black/80 hover:border-brand-aqua/30">
+                               <div className="flex items-center justify-between text-[7px] font-bold uppercase tracking-widest">
                                  <span className={aiScore < 50 ? "text-brand-aqua" : "text-slate-500"}>HUMAN</span>
                                  <span className={aiScore >= 50 ? "text-amber-400" : "text-slate-500"}>AI</span>
                                </div>
@@ -258,8 +258,8 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
                                   </span>
                                </div>
                             </div>
-                            <div className="absolute bottom-full right-0 mb-3 w-72 p-5 bg-brand-black rounded-xl border border-brand-forest/60 shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-20 opacity-0 invisible group-hover/origin:opacity-100 group-hover/origin:visible transition-all duration-300 backdrop-blur-xl scale-95 group-hover/origin:scale-100">
-                                <h5 className="text-[8px] font-black text-brand-aqua uppercase tracking-[0.3em] mb-2">Detection Signal</h5>
+                            <div className="absolute bottom-full right-0 mb-3 w-72 p-5 bg-brand-black rounded-md border border-brand-forest/60 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-20 opacity-0 invisible group-hover/origin:opacity-100 group-hover/origin:visible transition-all duration-300 backdrop-blur-xl scale-95 group-hover/origin:scale-100">
+                                <h5 className="text-[8px] font-bold text-brand-aqua uppercase tracking-wider mb-2">Detection Signal</h5>
                                 <p className="text-[11px] text-slate-300 font-medium leading-relaxed italic border-l-2 border-brand-aqua/30 pl-4 py-1">
                                   {feedback.aiOriginReason}
                                 </p>
@@ -269,10 +269,10 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
                       </div>
                     </div>
 
-                    <div className="bg-brand-black/40 rounded-lg border border-brand-forest/30 overflow-hidden group">
+                    <div className="bg-brand-black/40 rounded-md border border-brand-forest/30 overflow-hidden group">
                       <button 
                         onClick={() => toggleAnswer(idx)}
-                        className="w-full flex items-center justify-between p-4 px-6 text-[9px] font-black text-brand-turquoise uppercase tracking-[0.2em] hover:bg-brand-forest/10 transition-colors"
+                        className="w-full flex items-center justify-between p-4 px-6 text-[9px] font-bold text-brand-turquoise uppercase tracking-wide hover:bg-brand-forest/10 transition-colors"
                       >
                         <div className="flex items-center gap-3">
                           {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -281,7 +281,7 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
                       </button>
                       {isExpanded && (
                         <div className="px-6 pb-6 pt-0 animate-in slide-in-from-top-2 duration-300">
-                          <div className="p-6 bg-brand-black rounded-lg border border-dashed border-brand-forest/50">
+                          <div className="p-6 bg-brand-black rounded-md border border-dashed border-brand-forest/50">
                             <p className="text-slate-400 italic text-base leading-relaxed font-medium">
                               "{session.answers[idx] || "No verbal input provided."}"
                             </p>
@@ -292,27 +292,27 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
 
                     {feedback && (
                       <div className="flex flex-col gap-5">
-                        <div className="p-8 rounded-xl bg-brand-aqua/5 border border-brand-aqua/10 relative overflow-hidden group/feedback">
+                        <div className="p-8 rounded-md bg-brand-aqua/5 border border-brand-aqua/10 relative overflow-hidden group/feedback">
                           <div className="absolute top-0 right-0 p-4 opacity-5 group-hover/feedback:opacity-10 transition-opacity">
                             <Check size={48} className="text-brand-aqua" />
                           </div>
                           <div className="flex items-center gap-3 mb-6">
-                            <div className="p-2 bg-brand-aqua/20 rounded-lg border border-brand-aqua/20">
+                            <div className="p-2 bg-brand-aqua/20 rounded-md border border-brand-aqua/20">
                               <Check size={14} className="text-brand-aqua" strokeWidth={3} />
                             </div>
-                            <span className="text-[9px] font-black text-brand-aqua uppercase tracking-[0.3em]">Signal Strengths</span>
+                            <span className="text-[9px] font-bold text-brand-aqua uppercase tracking-[0.3em]">Signal Strengths</span>
                           </div>
                           <div className="relative z-10">{formatText(feedback.strengths)}</div>
                         </div>
-                        <div className="p-8 rounded-xl bg-amber-400/5 border border-amber-400/10 relative overflow-hidden group/feedback">
+                        <div className="p-8 rounded-md bg-amber-400/5 border border-amber-400/10 relative overflow-hidden group/feedback">
                           <div className="absolute top-0 right-0 p-4 opacity-5 group-hover/feedback:opacity-10 transition-opacity">
                             <AlertCircle size={48} className="text-amber-400" />
                           </div>
                           <div className="flex items-center gap-3 mb-6">
-                            <div className="p-2 bg-amber-400/20 rounded-lg border border-amber-400/20">
+                            <div className="p-2 bg-amber-400/20 rounded-md border border-amber-400/20">
                               <AlertCircle size={14} className="text-amber-400" strokeWidth={3} />
                             </div>
-                            <span className="text-[9px] font-black text-amber-400 uppercase tracking-[0.3em]">Growth Vectors</span>
+                            <span className="text-[9px] font-bold text-amber-400 uppercase tracking-[0.3em]">Growth Vectors</span>
                           </div>
                           <div className="relative z-10">{formatText(feedback.improvements)}</div>
                         </div>
@@ -328,7 +328,7 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
             <button 
               onClick={handleFinishReview}
               disabled={isGeneratingSummary}
-              className="flex items-center gap-4 px-10 py-4 bg-brand-aqua text-brand-black font-black text-[10px] uppercase tracking-[0.3em] rounded-lg hover:bg-white hover:shadow-glow-aqua transition-all duration-300 disabled:opacity-50"
+              className="flex items-center gap-4 px-10 py-4 bg-brand-aqua text-brand-black font-bold text-[10px] uppercase tracking-wider rounded-md hover:bg-white hover:shadow-glow-aqua transition-all duration-300 disabled:opacity-50"
             >
               {isGeneratingSummary ? 'Synthesizing...' : 'Synthesize Report'}
               <ChevronRight size={16} />
@@ -340,21 +340,21 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-brand-black/98 backdrop-blur-3xl animate-in fade-in duration-500">
-      <div className="bg-brand-black rounded-2xl shadow-2xl w-full max-w-3xl flex flex-col overflow-hidden border border-brand-forest/40">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-brand-black/98 backdrop-blur-3xl animate-in fade-in duration-500">
+      <div className="bg-brand-black rounded-md shadow-lg w-full max-w-3xl flex flex-col overflow-hidden border border-brand-forest/40">
         <div className="p-8 border-b border-brand-forest/20 flex justify-between items-center bg-brand-black relative overflow-hidden">
           <div className="absolute top-0 left-0 w-24 h-24 bg-brand-aqua/5 blur-[40px]" />
           
-          <div className="flex items-center gap-5 relative z-10">
-            <div className="p-3 bg-brand-aqua text-brand-black rounded-lg shadow-glow-aqua">
+          <div className="flex items-center gap-4 relative z-10">
+            <div className="p-3 bg-brand-aqua text-brand-black rounded-md shadow-glow-aqua">
                 <Brain size={28} strokeWidth={2.5} />
             </div>
             <div>
-                <h2 className="font-black text-white tracking-tight text-2xl leading-none">Scenario Probe</h2>
-                <p className="text-[9px] text-brand-turquoise uppercase tracking-[0.3em] font-black mt-2 opacity-70">Step {currentIndex + 1} of {session.questions.length}</p>
+                <h2 className="font-black text-white tracking-tight text-xl leading-none">Scenario Probe</h2>
+                <p className="text-[9px] text-brand-turquoise uppercase tracking-wider font-bold mt-2 opacity-70">Step {currentIndex + 1} of {session.questions.length}</p>
             </div>
           </div>
-          <button onClick={onClose} className="text-slate-500 hover:text-white p-2 hover:bg-brand-forest/20 rounded-lg transition-all relative z-10">
+          <button onClick={onClose} className="text-slate-500 hover:text-white p-2 hover:bg-brand-forest/20 rounded-md transition-all relative z-10">
             <X size={28} />
           </button>
         </div>
@@ -368,36 +368,36 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
 
         <div className="flex-1 overflow-y-auto p-12 space-y-10">
           {isEvaluating ? (
-             <div className="flex flex-col items-center justify-center h-full space-y-8 animate-in zoom-in-95 fade-in duration-700">
+             <div className="flex flex-col items-center justify-center h-full space-y-5 animate-in zoom-in-95 fade-in duration-700">
                 <div className="relative">
                     <div className="w-20 h-20 border-[6px] border-brand-forest/20 border-t-brand-aqua rounded-full animate-spin shadow-glow-aqua/20" />
                     <Sparkles size={28} className="absolute inset-0 m-auto text-brand-aqua animate-pulse" />
                 </div>
                 <div className="text-center space-y-3">
-                    <h3 className="text-2xl font-black text-white tracking-tight uppercase leading-none">Calibrating Analysis</h3>
+                    <h3 className="text-2xl font-bold text-white tracking-tight uppercase leading-none">Calibrating Analysis</h3>
                     <p className="text-brand-turquoise font-medium text-sm max-w-xs mx-auto opacity-70">Synthesizing behavioral signals with senior benchmarks...</p>
                 </div>
              </div>
           ) : (
             <>
               <div className="space-y-6">
-                <h3 className="text-2xl font-black text-white leading-tight tracking-tight">
+                <h3 className="text-2xl font-bold text-white leading-tight tracking-tight">
                   {currentQuestion}
                 </h3>
-                <div className="flex items-center gap-3 p-4 bg-brand-forest/10 border border-brand-turquoise/20 rounded-lg text-brand-turquoise text-sm font-bold uppercase tracking-wider italic shadow-sm">
+                <div className="flex items-center gap-3 p-4 bg-brand-forest/10 border border-brand-turquoise/20 rounded-md text-brand-turquoise text-sm font-bold uppercase tracking-wider italic shadow-sm">
                     <Info size={18} className="shrink-0 text-brand-aqua" />
                     Focus on trade-offs and team leadership evidence.
                 </div>
               </div>
 
               <div className="space-y-3">
-                <label className="block text-[8px] font-black text-brand-turquoise uppercase tracking-[0.4em] ml-2 opacity-60">Secure Performance Stream</label>
+                <label className="block text-[8px] font-bold text-brand-turquoise uppercase tracking-wider ml-2 opacity-60">Secure Performance Stream</label>
                 <textarea
                   autoFocus
                   value={answers[currentIndex]}
                   onChange={(e) => updateCurrentAnswer(e.target.value)}
                   placeholder="Provide scenarios, technical constraints, and decisions..."
-                  className="w-full h-64 p-8 rounded-xl border-2 border-brand-forest/40 bg-brand-black/40 text-white placeholder:text-brand-forest/30 focus:bg-brand-black/60 focus:border-brand-aqua focus:ring-4 focus:ring-brand-aqua/5 outline-none transition-all text-lg font-medium tracking-tight leading-relaxed shadow-inner"
+                  className="w-full h-64 p-5 rounded-md border-2 border-brand-forest/40 bg-brand-black/40 text-white placeholder:text-brand-forest/30 focus:bg-brand-black/60 focus:border-brand-aqua focus:ring-4 focus:ring-brand-aqua/5 outline-none transition-all text-lg font-medium tracking-tight leading-relaxed shadow-inner"
                 />
               </div>
             </>
@@ -409,14 +409,14 @@ export const InterviewSimulator: React.FC<Props> = ({ session, onClose, onFinish
             <button
               onClick={handleBack}
               disabled={currentIndex === 0}
-              className="px-6 py-3 text-[9px] font-black uppercase tracking-[0.3em] text-brand-forest hover:text-brand-turquoise disabled:opacity-0 transition-all"
+              className="px-6 py-3 text-[9px] font-bold uppercase tracking-wider text-brand-forest hover:text-brand-turquoise disabled:opacity-0 transition-all"
             >
               Previous
             </button>
             <button
               onClick={handleNext}
               disabled={!answers[currentIndex].trim()}
-              className="flex items-center gap-4 px-10 py-4 bg-brand-aqua text-brand-black font-black uppercase tracking-[0.3em] text-[10px] rounded-lg hover:bg-white hover:shadow-glow-aqua transition-all duration-300 disabled:opacity-20"
+              className="flex items-center gap-4 px-10 py-4 bg-brand-aqua text-brand-black font-bold uppercase tracking-wider text-[10px] rounded-md hover:bg-white hover:shadow-glow-aqua transition-all duration-300 disabled:opacity-20"
             >
               {isLastQuestion ? 'Finalize Analysis' : 'Next Step'}
               <ChevronRight size={18} strokeWidth={3} />
