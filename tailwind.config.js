@@ -10,15 +10,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
         brand: {
-          aqua: '#36F1CD',
+          aqua: '#90E9C7',
           turquoise: '#13C4A3',
           blue: '#39A0ED',
           forest: '#4C6085',
-          black: '#32322C',
+          black: '#0C0C0C',  // Changed to match your desired background
+          'gradient-start': '#050706',
+          'gradient-end': '#121715',
         }
       },
       borderRadius: {
