@@ -5,10 +5,12 @@
  * Handles token injection, error handling, and request/response interceptors.
  */
 
+import { env } from "../config/env"
+
 import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { STORAGE_KEYS, CUSTOM_EVENTS } from '../constants/storage';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1';
+const API_BASE_URL = env.VITE_API_BASE_URL
 const DEFAULT_TIMEOUT = 30000; // 30 seconds
 
 export interface ApiError {
@@ -30,13 +32,27 @@ class ApiClient {
       },
     });
 
-    // Setup request interceptor to inject JWT token
+    // Setup request interceptor to inject JWT token and userId
     this.axiosInstance.interceptors.request.use(
       (config: InternalAxiosRequestConfig) => {
         const token = localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN);
         if (token && config.headers) {
           config.headers.Authorization = `Bearer ${token}`;
         }
+        
+        // Inject userId from stored user data
+        const userJson = localStorage.getItem(STORAGE_KEYS.USER);
+        if (userJson && config.headers) {
+          try {
+            const user = JSON.parse(userJson);
+            if (user.id) {
+              config.headers['X-User-ID'] = user.id;
+            }
+          } catch (error) {
+            // Silently fail if user data is invalid
+          }
+        }
+        
         return config;
       },
       (error) => Promise.reject(error)
@@ -65,7 +81,7 @@ class ApiClient {
           }
         } else if (error.code === 'ECONNABORTED') {
           // Timeout error
-          apiError.message = `Request timeout after ${DEFAULT_TIMEOUT}ms`;
+          apiError.message = `Request timeout after ${this.axiosInstance.defaults.timeout}ms`;
           apiError.statusCode = 408;
         } else if (error.request) {
           // Network error

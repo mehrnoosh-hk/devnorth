@@ -4,7 +4,42 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**DevNorth** is a React-based technical assessment tool that uses Google's Gemini AI to generate interview questions and evaluate responses for technical and leadership skills. The app helps assess competencies across 5 categories: Technical Mastery, Leadership & People, Product & Strategy, Execution & Delivery, and Communication.
+**DevNorth** is a technical assessment tool proof of concept that uses Generative AI to generate interview questions and evaluate responses for technical and leadership competencies. This repository is the react based front end of this tool. The app helps assess competencies across different categories and integrates with the backend service for competency data management alongside localStorage for session persistence.
+
+## General Codebase Instructions
+
+**Working Philosophy:**
+
+1. **Ask Questions First** - If you need more information to fulfill a task effectively, ask clarifying questions before proceeding.
+
+2. **Provide Honest Feedback** - Critically evaluate user requests and ideas. Speak up if you identify:
+   - Flaws or potential issues in the proposed approach
+   - Opportunities for improvement
+   - Better alternatives or more efficient solutions
+   - Trade-offs the user should be aware of
+
+3. **POC Mindset** - This is a **proof of concept**. Avoid over-engineering:
+   - Prioritize speed and simplicity over comprehensive solutions
+   - Not all features need production-grade implementation
+   - Focus on demonstrating core functionality
+   - Perfect is the enemy of done
+
+4. **Maintain Code Quality** - Despite being a POC, always adhere to software engineering principles:
+   - Follow **SOLID principles**
+   - Write clean, readable, and maintainable code
+   - Ensure the codebase remains understandable and extensible
+
+5. **Navigate Trade-offs** - When facing decisions between best practices and POC speed, **ask the user**:
+   - "Should I implement the full best-practice approach or take a faster, simplified route for this POC?"
+   - Present the trade-offs clearly (time/complexity vs. maintainability/scalability)
+   - Let the user make informed decisions based on project priorities
+
+6. **Plan Before Acting** - Always follow this workflow:
+   - **Plan**: Design your approach and outline implementation steps
+   - **Seek Approval**: Share your plan and ask for feedback or approval
+   - **Implement Incrementally**: Execute the plan step-by-step
+   - **Check-in Between Steps**: Request approval or feedback before proceeding to the next step
+   - Iterate based on feedback
 
 ## Development Commands
 
@@ -24,7 +59,11 @@ npm run preview
 
 ## Environment Setup
 
-Set `GEMINI_API_KEY` in `.env.local` to your Gemini API key. The app won't function without this.
+**Frontend Environment Variables** (`.env.local`):
+
+- **`VITE_API_BASE_URL`**: Backend API URL (default: `http://localhost:8080/api/v1`)
+
+See `.env.example` for a template.
 
 ## Styling & Design System
 
@@ -47,45 +86,43 @@ These variables are referenced in `tailwind.config.js` and can be adjusted globa
 
 ## Architecture & Key Patterns
 
+### Use of client side components
+- The use of client side components is limited to only the components that need to be interactive.
+
 ### State Management
 - All state is managed via React hooks (useState, useEffect, useMemo)
 - No external state management library
-- Three localStorage keys persist data:
-  - `DevNorth_history`: Interview session history
-  - `DevNorth_skills`: Custom user-defined skills
-  - `DevNorth_matrix_config`: Matrix title and description
 
 ### Core Data Flow
-1. User selects a skill from the competency matrix (Dashboard view)
-2. `handleStartInterview` calls `generateInterviewGuide` from `geminiService.ts`
-3. Gemini generates interview questions and evaluation criteria
+1. User selects a competency from the competency matrix (Dashboard view)
+2. `handleStartInterview` (App.tsx:101-123) calls backend.
+3. backend generates interview questions and evaluation criteria based on competency and role title
 4. User completes interview in `InterviewSimulator` component
-5. `evaluateFullSession` sends all Q&A pairs to Gemini for evaluation
+5. `evaluateFullSession` sends all Q&A pairs to Backend for evaluation
 6. Results include scores (1-5), feedback, and AI-origin detection (0-100)
-7. Completed sessions are saved to history and can be reviewed
 
 ### Component Structure
 - `App.tsx`: Main orchestrator, handles routing between Dashboard and History views
+- `components/Sidebar.tsx`: Collapsible navigation sidebar for view switching
+- `components/SidebarNavItem.tsx`: Navigation item component for sidebar
+- `components/MatrixCard.tsx`: Competency matrix card with category filtering
+- `components/CompetencyRadar.tsx`: Radar chart visualization using Recharts, expandable to modal
+- `components/SkillCard.tsx`: Individual competency cards on the dashboard
 - `components/InterviewSimulator.tsx`: Full-screen modal for conducting interviews
-- `components/SkillCard.tsx`: Individual skill cards on the dashboard
-- `components/CompetencyRadar.tsx`: Radar chart visualization using Recharts
-- `components/AddSkillModal.tsx`: Modal for adding/editing skills
-- `components/EditMatrixModal.tsx`: Modal for editing matrix title/description
-
-### Gemini Service (`services/geminiService.ts`)
-Three main functions:
-- `generateInterviewGuide`: Creates questions and criteria for a skill
-- `evaluateFullSession`: Evaluates all answers, returns array of feedback
-- `generateSessionSummaryReport`: Creates summary report (not currently used in UI)
-
-All use `gemini-3-flash-preview` model with structured JSON output via responseSchema.
+- `components/AddSkillModal.tsx`: Modal for adding/editing competencies
+- `components/Modal.tsx`: Reusable modal wrapper component
+- `components/AIModal.tsx`: AI-specific modal component
 
 ### Type System (`types.ts`)
-- `Skill`: Represents a competency with category, weight, behaviors, questionCount
-- `Category`: Enum of 5 assessment categories
-- `InterviewSession`: Contains questions, answers, feedbacks, completion state
-- `EvaluationFeedback`: Score, strengths, improvements, AI-origin detection
+**Core Application Types:**
+- `Competency`: Represents a competency with category, weight, keyBehaviors, questionCount, optional customPrompt
+- `Category`: Enum of 5 assessment categories (Technical Mastery, Leadership & People, Product & Strategy, Execution & Delivery, Communication)
+- `InterviewSession`: Contains competency, questions, answers, feedbacks, completion state, roleTitle
+- `EvaluationFeedback`: Score (1-5), strengths, improvements, AI-origin detection (0-100)
 - `ViewState`: 'DASHBOARD' | 'HISTORY'
+
+**Database Types:**
+- `EngineeringRoleCompetency`: Database model for role-specific competencies with fields: id, engineering_role_id, competency_id, competency_name, competency_description, skill_level, importance
 
 ### Styling
 - Utility-first CSS with Tailwind (configured in vite)
@@ -95,17 +132,12 @@ All use `gemini-3-flash-preview` model with structured JSON output via responseS
 
 ## Important Notes
 
-### API Key Handling
-The Vite config injects `GEMINI_API_KEY` from `.env.local` as `process.env.API_KEY` (note the inconsistency). Service uses `process.env.API_KEY`.
+### Competencies System
+- Default competencies are defined by backend service
+- Users can add custom competencies via AddSkillModal component
+- Each competency has a `questionCount` (number of questions to generate per interview)
+- Competencies include `keyBehaviors` array and optional `customPrompt` for tailored interview generation
 
-### Skills System
-- Default skills are defined in `constants.ts`
-- Users can add custom skills via AddSkillModal
-- Each skill has a `questionCount` (number of questions to generate)
-- Skills are stored in localStorage and persist across sessions
 
 ### AI Origin Detection
-Evaluation includes `aiOriginScore` (0-100) and `aiOriginReason` to detect if answers were AI-generated. This is surfaced in the InterviewSimulator UI but not prominently featured.
-
-### Data Persistence
-All data is stored in browser localStorage. No backend. Sessions can be reviewed in History view and deleted individually.
+Evaluation includes `aiOriginScore` (0-100) and `aiOriginReason` to detect if answers were AI-generated. This service is handled but the backend service.

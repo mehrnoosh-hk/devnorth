@@ -1,20 +1,25 @@
 export enum Category {
+  ARCHITECTURE = 'System Design and Architecture',
+  THINKING = 'System Thinking',
   TECHNICAL = 'Technical Mastery',
-  LEADERSHIP = 'Leadership & People',
-  STRATEGY = 'Product & Strategy',
-  EXECUTION = 'Execution & Delivery',
-  COMMUNICATION = 'Communication'
+  QUALITY = 'Code Quality & Standards',
+  SCALABILITY = 'Performance, Scalability & Reliability',
+  INCIDENT = 'Debugging & Incident Handling',
+  STRATEGY = 'Product Thinking & Business Awareness',
+  COMMUNICATION = 'Communication (Technical & Cross-functional)',
+  IMPACT = 'Team Impact',
+  EXECUTION = 'Operation & Execution',
 }
 
-export interface Skill {
+export interface Competency {
   id: string;
   name: string;
   category: Category;
   description: string;
-  weight: number; 
-  keyBehaviors: string[];
-  customPrompt?: string;
-  questionCount: number; // Number of questions to generate for this skill
+  prompt?: string;
+  weight?: number;
+  keyBehaviors?: string[];
+  questionCount?: number;
 }
 
 export interface EvaluationFeedback {
@@ -27,7 +32,7 @@ export interface EvaluationFeedback {
 
 export interface InterviewSession {
   id?: string;
-  skill: Skill;
+  competency: Competency;
   roleTitle: string;
   questions: string[];
   criteria: string[];
@@ -39,3 +44,33 @@ export interface InterviewSession {
 }
 
 export type ViewState = 'DASHBOARD' | 'HISTORY';
+
+// User and Authentication types
+export enum UserRole {
+  USER = 'USER',
+  ADMIN = 'ADMIN',
+}
+
+export interface User {
+  id: string;
+  email: string;
+  firstName?: string;
+  lastName?: string;
+  role: UserRole;
+  organizationId: string;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
+}
+
+export interface LoginCredentials {
+  email: string;
+  password: string;
+}
+
+export interface RegisterData {
+  email: string;
+  password: string;
+}
