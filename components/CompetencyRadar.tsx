@@ -8,19 +8,19 @@ import {
   ResponsiveContainer,
   Tooltip
 } from 'recharts';
-import { Skill, Category } from '../types';
+import { Competency, Category } from '../types';
 
 interface Props {
-  skills: Skill[];
+  competencies: Competency[];
   onClick?: () => void;
 }
 
-export const CompetencyRadar: React.FC<Props> = ({ skills, onClick }) => {
+export const CompetencyRadar: React.FC<Props> = ({ competencies, onClick }) => {
   // Aggregate weight by category
   const data = Object.values(Category).map(cat => {
-    const skillsInCat = skills.filter(s => s.category === cat);
-    const totalWeight = skillsInCat.reduce((acc, curr) => acc + curr.weight, 0);
-    const maxWeight = skillsInCat.length * 5;
+    const competenciesInCat = competencies.filter(c => c.category === cat);
+    const totalWeight = competenciesInCat.reduce((acc, curr) => acc + curr.weight, 0);
+    const maxWeight = competenciesInCat.length * 5;
     const normalized = maxWeight > 0 ? (totalWeight / maxWeight) * 100 : 0;
 
     return {

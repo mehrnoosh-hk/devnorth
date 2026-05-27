@@ -14,13 +14,37 @@ export default {
       },
       colors: {
         brand: {
+          // Brand accent colors (strategic use only)
           aqua: '#90E9C7',
           turquoise: '#13C4A3',
           blue: '#39A0ED',
           forest: '#4C6085',
-          black: '#0C0C0C',  // Changed to match your desired background
+
+          // Monochrome base palette
+          black: '#0C0C0C',
+          card: '#161616',
+          'card-hover': '#1A1A1A',
+          border: '#2A2A2A',
+          'border-subtle': '#1F1F1F',
+          'text-secondary': '#A0A0A0',
+          'text-muted': '#6B7280',
+
+          // Legacy gradients (consider deprecating)
           'gradient-start': '#050706',
           'gradient-end': '#121715',
+        },
+        // Category accent colors (muted for left borders)
+        category: {
+          architecture: '#64748B',    // slate - solid, structural
+          thinking: '#7C3AED',        // purple - cerebral
+          technical: '#3B82F6',       // blue - technical
+          quality: '#10B981',         // emerald - quality/standards
+          scalability: '#F59E0B',     // amber - performance
+          incident: '#EF4444',        // red - urgency
+          strategy: '#8B5CF6',        // violet - strategic
+          communication: '#06B6D4',   // cyan - communication
+          impact: '#EC4899',          // pink - people/team
+          execution: '#6366F1',       // indigo - execution
         }
       },
       borderRadius: {

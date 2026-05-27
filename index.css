@@ -30,14 +30,36 @@
   --letter-spacing-wide: 0.05em;
   --letter-spacing-wider: 0.1em;
 
-  /* Brand Colors (for reference) */
+  /* Brand Colors - Strategic Use Only (hovers, actions, states) */
   --color-aqua: #90E9C7;
   --color-turquoise: #13C4A3;
   --color-blue: #39A0ED;
   --color-forest: #4C6085;
+
+  /* Monochrome Base Palette */
   --color-black: #0C0C0C;
+  --color-card: #161616;
+  --color-card-hover: #1A1A1A;
+  --color-border: #2A2A2A;
+  --color-border-subtle: #1F1F1F;
+  --color-text-secondary: #A0A0A0;
+  --color-text-muted: #6B7280;
+
+  /* Legacy Gradients (consider deprecating) */
   --color-gradient-start: #050706;
   --color-gradient-end: #121715;
+
+  /* Category Accent Colors (for left borders and icons) */
+  --category-architecture: #64748B;
+  --category-thinking: #7C3AED;
+  --category-technical: #3B82F6;
+  --category-quality: #10B981;
+  --category-scalability: #F59E0B;
+  --category-incident: #EF4444;
+  --category-strategy: #8B5CF6;
+  --category-communication: #06B6D4;
+  --category-impact: #EC4899;
+  --category-execution: #6366F1;
 }
 
 /* ============================================
