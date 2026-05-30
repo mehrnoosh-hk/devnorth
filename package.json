@@ -11,8 +11,6 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
-    "@google/genai": "^1.33.0",
-    "@neondatabase/serverless": "^1.0.2",
     "axios": "^1.13.2",
     "lucide-react": "^0.561.0",
     "react": "^19.2.3",

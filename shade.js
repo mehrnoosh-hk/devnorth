@@ -9,8 +9,8 @@
  *   2. Batch:   POST { k, q: [{m,u,h,b,ct,r}, ...] } → { q: [{s,h,b}, ...] }
  */
 
-const AUTH_KEY = "4f7uxGDFCUMyN5726mEaLiKoQyknoegm";
-const WORKER_URL = "https://floral-paper-f99b.nooshy.workers.dev";
+const AUTH_KEY = PropertiesService.getScriptProperties().getProperty("AUTH_KEY");
+const WORKER_URL = PropertiesService.getScriptProperties().getProperty("WORKER_URL");
 
 const SKIP_HEADERS = {
   host: 1, connection: 1, "content-length": 1,
