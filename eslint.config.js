@@ -13,6 +13,7 @@ export default [
       'build/**',
       '*.config.js',
       '*.config.ts',
+      'shade.js',
     ],
   },
 
